@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>喚醒靈魂的極地之約 | 挪威深度文化旅行</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;       /* 深邃夜空藍 */
+            --accent: #2dd4bf;        /* 極光青綠色 */
+            --accent-hover: #14b8a6;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --bg-light: #ffffff;
+            --bg-gray: #f8fafc;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth; /* 讓錨點連結具備平滑滾動效果 */
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            color: var(--primary);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', 'Noto Sans TC', serif;
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 導覽列 --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        header.scrolled {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-light);
+            letter-spacing: 2px;
+        }
+
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        .btn-nav {
+            background: var(--accent);
+            color: var(--primary) !important;
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-weight: 700 !important;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .btn-nav:hover {
+            background: transparent;
+            color: var(--accent) !important;
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero 首圖區 (SVG 動畫沉浸感) --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background-color: #020617;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--text-light);
+            max-width: 800px;
+            padding: 0 20px;
+            margin-top: 50px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            animation: fadeUp 1s ease 0.3s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
+            color: #fff;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(45, 212, 191, 0.4);
+            transition: var(--transition);
+            animation: fadeUp 1s ease 0.6s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(45, 212, 191, 0.6);
+        }
+
+        /* --- 內容區塊共用 --- */
+        section { padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 15px; color: var(--primary); }
+        .section-header.light h2 { color: var(--text-light); }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .section-header.light p { color: #cbd5e1; }
+
+        /* --- 特色亮點 (Features) --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .feature-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+
+        .feature-img {
+            height: 250px;
+            width: 100%;
+            border-radius: 20px 20px 0 0;
+            overflow: hidden;
+        }
+
+        .feature-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover .feature-img img {
+            transform: scale(1.05);
+        }
+
+        .feature-content { padding: 30px; }
+        .feature-content h3 { font-size: 1.6rem; margin-bottom: 15px; }
+        .feature-content p { color: var(--text-muted); font-size: 1rem; line-height: 1.8; }
+
+        /* --- 路線時間軸 (Timeline) --- */
+        .timeline-section {
+            background-color: var(--bg-gray);
+        }
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: rgba(45, 212, 191, 0.3);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            width: 50%;
+            padding: 20px 40px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        
+        .timeline-item:nth-child(odd) { left: 0; text-align: right; }
+        .timeline-item:nth-child(even) { left: 50%; }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--bg-gray);
+            border: 4px solid var(--accent);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+        
+        .timeline-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease;
+        }
+        .timeline-item:hover .timeline-content {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        
+        .timeline-content h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .timeline-content h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .timeline-content p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- 沉浸式故事區塊 --- */
+        .story-section {
+            background-color: var(--primary);
+            color: white;
+            padding: 120px 5%;
+            position: relative;
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-img {
+            height: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 1s ease;
+            overflow: hidden;
+        }
+
+        .story-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .story-img.visible { opacity: 1; transform: translateX(0); }
+
+        .story-text {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 1s ease 0.2s;
+        }
+
+        .story-text.visible { opacity: 1; transform: translateX(0); }
+        .story-text h2 { font-size: 3rem; margin-bottom: 20px; color: var(--accent); }
+        .story-text p { font-size: 1.1rem; color: #cbd5e1; margin-bottom: 30px; }
+
+        /* --- 絕景圖庫 (Gallery) --- */
+        .gallery-section {
+            background-color: #fff;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 350px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        .gallery-item.visible { opacity: 1; transform: translateY(0); }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15,23,42,0.9) 0%, transparent 60%);
+            opacity: 0;
+            display: flex;
+            align-items: flex-end;
+            padding: 30px;
+            transition: opacity 0.4s ease;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h3 { color: white; font-size: 1.4rem; transform: translateY(20px); transition: transform 0.4s ease; }
+        .gallery-item:hover .gallery-overlay h3 { transform: translateY(0); }
+
+        /* --- 旅人迴響 (Testimonials) --- */
+        .reviews-section {
+            background-color: var(--primary);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .review-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        .review-card.visible { opacity: 1; transform: translateY(0); }
+        .review-text {
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .review-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .author-info h4 { color: var(--accent); font-size: 1.1rem; margin-bottom: 2px; }
+        .author-info p { color: #94a3b8; font-size: 0.85rem; }
+
+        /* --- 行動呼籲 (CTA) --- */
+        .cta-section {
+            text-align: center;
+            padding: 120px 5%;
+            background: linear-gradient(to bottom, var(--bg-gray), #ffffff);
+        }
+
+        .cta-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+        .cta-box.visible { opacity: 1; transform: translateY(0); }
+
+        .cta-box h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta-box p { color: var(--text-muted); margin-bottom: 40px; font-size: 1.1rem; }
+
+        /* --- Modal 預約彈出視窗 --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 500px;
+            transform: scale(0.9) translateY(20px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-overlay.active .modal-content { transform: scale(1) translateY(0); }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.3s;
+            line-height: 1;
+        }
+
+        .close-btn:hover { color: var(--primary); }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--primary); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 14px; border: 2px solid #e2e8f0; border-radius: 12px; font-family: inherit; font-size: 1rem; transition: border-color 0.3s; outline: none;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+
+        .submit-btn {
+            width: 100%; background: var(--primary); color: white; padding: 16px; border: none; border-radius: 12px; font-weight: 700; font-size: 1.1rem; cursor: pointer; transition: var(--transition); margin-top: 10px;
+        }
+        .submit-btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+        /* --- Footer --- */
+        footer {
+            background: #020617;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 60px 5% 40px;
+            font-size: 0.9rem;
+        }
+
+        /* 動畫與響應式 */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SVG Aurora CSS Animations */
+        @keyframes auroraMove1 {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            33% { transform: translate(5%, -5%) scale(1.1) rotate(5deg); }
+            66% { transform: translate(-2%, 3%) scale(0.95) rotate(-2deg); }
+            100% { transform: translate(0, 0) scale(1) rotate(0deg); }
+        }
+        @keyframes auroraMove2 {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-8%, 5%) scale(1.2); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .aurora-1 { animation: auroraMove1 20s infinite ease-in-out; transform-origin: center; }
+        .aurora-2 { animation: auroraMove2 25s infinite ease-in-out alternate; transform-origin: center; }
+        .aurora-3 { animation: auroraMove1 22s infinite ease-in-out reverse; transform-origin: center; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* 簡化手機版選單 */
+            .story-container { grid-template-columns: 1fr; }
+            .story-img { height: 350px; }
+            .hero h1 { font-size: 2.5rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            
+            /* Timeline 響應式：改為單側顯示 */
+            .timeline::before { left: 30px; }
+            .timeline-item { width: 100%; padding: 20px 0 20px 70px; left: 0 !important; text-align: left !important; }
+            .timeline-dot { left: 20px !important; right: auto !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header id="header">
+        <div class="logo">Nordic<span>Soul</span></div>
+        <nav class="nav-links">
+            <a href="#itinerary">三大體驗</a>
+            <a href="#timeline">行程精華</a>
+            <a href="#culture">薩米文化</a>
+            <a href="#gallery">絕景圖庫</a>
+            <a href="#reviews">旅人迴響</a>
+            <button class="btn-nav modal-trigger">立即預約</button>
+        </nav>
+    </header>
+
+    <!-- 首圖英雄區 (SVG 動畫) -->
+    <section class="hero">
+        <div class="hero-bg">
+            <svg width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="aurora-blur" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="60" />
+                    </filter>
+                    <radialGradient id="star-glow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
+                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                
+                <rect width="100%" height="100%" fill="#040b16" />
+                
+                <g fill="url(#star-glow)">
+                    <circle cx="10%" cy="15%" r="2" opacity="0.8" />
+                    <circle cx="25%" cy="8%" r="1.5" opacity="0.5" />
+                    <circle cx="45%" cy="20%" r="2.5" opacity="0.9" />
+                    <circle cx="70%" cy="12%" r="1" opacity="0.6" />
+                    <circle cx="85%" cy="25%" r="2" opacity="0.8" />
+                    <circle cx="95%" cy="10%" r="1.5" opacity="0.4" />
+                </g>
+
+                <g filter="url(#aurora-blur)">
+                    <ellipse cx="30%" cy="30%" rx="45%" ry="20%" fill="#10b981" class="aurora-1" opacity="0.5" />
+                    <ellipse cx="70%" cy="25%" rx="50%" ry="25%" fill="#3b82f6" class="aurora-2" opacity="0.4" />
+                    <ellipse cx="50%" cy="40%" rx="40%" ry="15%" fill="#2dd4bf" class="aurora-3" opacity="0.6" />
+                    <ellipse cx="80%" cy="45%" rx="35%" ry="20%" fill="#8b5cf6" class="aurora-1" opacity="0.3" />
+                </g>
+
+                <path d="M0,100% L0,75% L12%,65% L25%,80% L45%,55% L60%,70% L80%,45% L100%,65% L100%,100% Z" fill="#02040a" />
+                <path d="M0,100% L0,85% L15%,75% L35%,90% L55%,65% L75%,85% L95%,60% L100%,70% L100%,100% Z" fill="#040914" opacity="0.8"/>
+            </svg>
+        </div>
+
+        <div class="hero-content">
+            <h1>喚醒靈魂的極地之約</h1>
+            <p>深入峽灣秘境，追尋舞動極光。14 天挪威深度文化之旅，我們不趕路，只為了讓心靈在北歐的壯麗中徹底停留。</p>
+            <button class="btn-primary modal-trigger">立即開啟旅程</button>
+        </div>
+    </section>
+
+    <!-- 三大核心體驗 -->
+    <section id="itinerary" class="features-section">
+        <div class="section-header scroll-elem">
+            <h2>此生必訪的三大極致體驗</h2>
+            <p>我們精心策劃的每一處細節，都為了讓您跨越觀光客的界線，真正觸碰挪威跳動的脈搏。</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card scroll-elem">
+                <div class="feature-img">
+                    <img src="https://degree.com.tw/wp-content/uploads/2025/10/1%E6%8C%AA%E5%A8%81%E5%86%B0%E6%B9%96%E5%B0%8F%E8%89%87-1.webp" alt="史詩級峽灣航行">
+                </div>
+                <div class="feature-content">
+                    <h3>史詩級峽灣航行</h3>
+                    <p>搭乘靜音環保遊船，航行於蓋朗厄爾峽灣的群山之間。仰望千米高的峭壁與飛瀑，感受大自然最震撼的鬼斧神工，讓壯闊的峽灣洗滌都市的喧囂。</p>
+                </div>
+            </div>
+            
+            <div class="feature-card scroll-elem" style="transition-delay: 0.1s;">
+                <div class="feature-img">
+                    <img src="https://static.liontech.com.tw/GitzAPData/PublicationStatic/_ModelFile/ImageText/4240330/d31c237b40be4de285ec6ad8d063c8d1.jpg" alt="極光秘境狩獵">
+                </div>
+                <div class="feature-content">
+                    <h3>極光秘境狩獵</h3>
+                    <p>前往北極圈內的特羅姆瑟（Tromsø），由在地極光獵人帶領，遠離光害。在零下的雪夜中，喝著熱紅酒，靜待夜空亮起那抹令人屏息的奇幻綠光。</p>
+                </div>
+            </div>
+            
+            <div class="feature-card scroll-elem" style="transition-delay: 0.2s;">
+                <div class="feature-img">
+                    <img src="https://a0.muscache.com/im/pictures/cd0adfb5-c9d2-47aa-8241-27d8d32cb83e.jpg" alt="入住百年傳統木屋">
+                </div>
+                <div class="feature-content">
+                    <h3>入住百年傳統木屋</h3>
+                    <p>捨棄千篇一律的連鎖飯店，我們帶您住進卑爾根（Bergen）的世界遺產彩色木屋，品嚐道地挪威鮭魚料理，體驗北歐人獨特的「Koselig」溫馨生活哲學。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行程精華時間軸 (新增區塊) -->
+    <section id="timeline" class="timeline-section">
+        <div class="section-header scroll-elem">
+            <h2>14 天靈魂甦醒之旅</h2>
+            <p>精心編排的節奏，從南部的壯麗峽灣，一路向北深入北極圈的神秘雪國。</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item scroll-elem">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Day 1 - 3</h4>
+                    <h3>峽灣之門・卑爾根</h3>
+                    <p>抵達「雨都」卑爾根，漫步於布呂根（Bryggen）色彩斑斕的百年木屋群。搭乘高山纜車俯瞰峽灣壯景，為旅程拉開寧靜的序幕。</p>
+                </div>
+            </div>
+            <div class="timeline-item scroll-elem" style="transition-delay: 0.1s;">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Day 4 - 7</h4>
+                    <h3>羅浮敦群島・漁村仙境</h3>
+                    <p>飛往被譽為「世界最美群島」的羅浮敦。入住水上紅色漁屋（Rorbuer），體驗傳統海釣，並在陡峭山峰與純淨沙灘間進行輕度健行。</p>
+                </div>
+            </div>
+            <div class="timeline-item scroll-elem" style="transition-delay: 0.2s;">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Day 8 - 11</h4>
+                    <h3>極光之都・特羅姆瑟</h3>
+                    <p>跨越北極圈，跟隨專業極光獵人進入無光害的冰雪森林。連續三晚的極光狩獵，大幅提升看見女神裙擺的機率。</p>
+                </div>
+            </div>
+            <div class="timeline-item scroll-elem" style="transition-delay: 0.3s;">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h4>Day 12 - 14</h4>
+                    <h3>薩米原鄉・奧斯陸賦歸</h3>
+                    <p>深入薩米人部落，體驗傳統馴鹿雪橇，在篝火旁聆聽古老神話。最後回到首都奧斯陸，以米其林北歐新式料理（New Nordic Cuisine）為旅程劃下完美句點。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 沉浸式故事區 -->
+    <section id="culture" class="story-section">
+        <div class="story-container">
+            <div class="story-img scroll-elem">
+                <img src="https://images.unsplash.com/photo-1517823382935-51bfcb0ec6bc?q=80&w=1200&auto=format&fit=crop" alt="薩米文化體驗">
+            </div>
+            <div class="story-text scroll-elem">
+                <h2>不只是旅行<br>這是一次生命刻度的重新定義</h2>
+                <p>走進歐洲最後的土著——薩米人（Sami）的部落。乘坐傳統馴鹿雪橇穿越白雪覆蓋的森林，在 Lavvu 帳篷裡圍著篝火，聽長老吟唱古老的 Joik 民謠。</p>
+                <p>這不只是一趟打卡拍照的行程，我們希望您在這裡放慢腳步，感受極地居民如何與嚴峻的大自然和諧共存，找回內心久違的平靜與力量。</p>
+                <button class="modal-trigger" style="background:none; border:none; color: var(--accent); font-size: 1.1rem; font-weight: bold; border-bottom: 2px solid var(--accent); padding-bottom: 5px; margin-top: 10px; cursor: pointer;">索取完整 14 天行程書 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 絕景圖庫 (新增區塊) -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header scroll-elem">
+            <h2>鏡頭下的北歐靈魂</h2>
+            <p>每一張照片，都是一段屏息的瞬間。預覽您即將親眼見證的極致美景。</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item scroll-elem">
+                <img src="https://www.sundaytour.com.tw/upfiles/chinese/attractions/tw_attractions_caty1685589743.jpg" alt="羅浮敦群島">
+                <div class="gallery-overlay">
+                    <h3>羅浮敦群島的冬日晨光</h3>
+                </div>
+            </div>
+            <div class="gallery-item scroll-elem" style="transition-delay: 0.1s;">
+                <img src="https://a.bbkz.net/forum/attachment.php?attachmentid=2099314&thumb=1&d=1496541999" alt="極光奇景">
+                <div class="gallery-overlay">
+                    <h3>特羅姆瑟夜空的奇幻綠光</h3>
+                </div>
+            </div>
+            <div class="gallery-item scroll-elem" style="transition-delay: 0.2s;">
+                <img src="https://img.japanyokoso.com/pac_dir/spot/2025/L07549_A_01_tak.jpg" alt="雪地火車">
+                <div class="gallery-overlay">
+                    <h3>穿越冰雪秘境的景觀列車</h3>
+                </div>
+            </div>
+            <div class="gallery-item scroll-elem">
+                <img src="https://imgs.699pic.com/images/381/313/118.jpg!list1x.v2" alt="挪威森林">
+                <div class="gallery-overlay">
+                    <h3>寂靜的北歐針葉林</h3>
+                </div>
+            </div>
+            <div class="gallery-item scroll-elem" style="transition-delay: 0.1s;">
+                <img src="https://image.cdn-eztravel.com.tw/3-WhnzknS8IpY2ZLQDqn0FwIAoO0T3mnqSToxIxjcCg/g:ce/aHR0cHM6Ly92YWNhdGlvbi5jZG4tZXp0cmF2ZWwuY29tLnR3L2ltZy9WRFIvTk9fMjE2NTA4MzQ1LmpwZw.jpg" alt="峽灣遊船">
+                <div class="gallery-overlay">
+                    <h3>蓋朗厄爾峽灣的碧綠水影</h3>
+                </div>
+            </div>
+            <div class="gallery-item scroll-elem" style="transition-delay: 0.2s;">
+                <img src="https://themongoliatour.com/wp-content/uploads/2024/06/98600f4f-9f5c-4e48-b690-dc1decef86ab-scaled.jpg" alt="馴鹿">
+                <div class="gallery-overlay">
+                    <h3>與野生馴鹿的雪地相遇</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅人迴響 (新增區塊) -->
+    <section id="reviews" class="reviews-section">
+        <div class="section-header light scroll-elem">
+            <h2>與我們同行的旅人迴響</h2>
+            <p>聽聽曾經踏上這趟旅程的靈魂，帶回了什麼樣的感動。</p>
+        </div>
+        
+        <div class="reviews-grid">
+            <div class="review-card scroll-elem">
+                <p class="review-text">「這是我參加過最用心的行程。我們沒有趕鴨子般的走馬看花，而是真正坐在峽灣邊喝著熱咖啡，看著老鷹在峽谷盤旋。那份寧靜，治癒了我長期的工作焦慮。」</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="林小姐">
+                    <div class="author-info">
+                        <h4>林曉晴 (Sarah Lin)</h4>
+                        <p>2024 冬季極光團</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card scroll-elem" style="transition-delay: 0.1s;">
+                <p class="review-text">「當看到極光在頭頂舞動的那一刻，我感動到流下眼淚。導遊不僅專業，更像是一位認識多年的老友，帶著我們認識真正的薩米文化。這是一趟改變一生的旅行。」</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=150&auto=format&fit=crop" alt="陳先生">
+                    <div class="author-info">
+                        <h4>陳建宏 (David Chen)</h4>
+                        <p>2023 聖誕特別團</p>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card scroll-elem" style="transition-delay: 0.2s;">
+                <p class="review-text">「住在羅浮敦群島的傳統木屋，早晨推開窗就是雪山與海鷗。行程安排得非常流暢，餐食更是令人驚豔，每一頓都在品嚐挪威純淨的風土，極度推薦！」</p>
+                <div class="review-author">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=150&auto=format&fit=crop" alt="張小姐">
+                    <div class="author-info">
+                        <h4>張雅雯 (Yvonne Chang)</h4>
+                        <p>2024 初春峽灣團</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行動呼籲 (CTA) -->
+    <section id="book" class="cta-section">
+        <div class="cta-box scroll-elem">
+            <h2>世界盡頭，正等著您的到來</h2>
+            <p>2026 冬季極光限定團，為了確保最高品質的沉浸體驗，每團僅限 12 人。<br>提早 90 天預訂，尊享專屬北極圈冰酒體驗升級。</p>
+            <button class="btn-primary modal-trigger" style="font-size: 1.1rem; padding: 18px 50px;">索取詳細行程與報價</button>
+            <p style="margin-top: 20px; font-size: 0.9rem; color: #94a3b8;">無須付費，我們的旅遊顧問將在 24 小時內與您聯繫。</p>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div style="font-size: 1.5rem; font-weight: 900; color: #fff; margin-bottom: 15px;">Nordic<span style="color: var(--accent);">Soul</span></div>
+        <p>© 2026 NordicSoul Travel 挪威深度文化旅行. All rights reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.5;">本網站為設計示範用途，圖片來源：Unsplash</p>
+    </footer>
+
+    <!-- 預約表單 Modal -->
+    <div id="bookingModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <div id="modalBody">
+                <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--primary);">預約您的極地之旅</h3>
+                <p style="color: var(--text-muted); margin-bottom: 25px;">留下您的聯絡資訊，我們的專屬旅遊顧問將盡快與您聯繫安排。</p>
+                
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">您的姓名</label>
+                        <input type="text" id="name" required placeholder="例如：王小明">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">電子郵件</label>
+                        <input type="email" id="email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="date">預計出發月份</label>
+                        <select id="date" required>
+                            <option value="">請選擇您偏好的時間</option>
+                            <option value="2026-11">2026年 11月 (早鳥優惠)</option>
+                            <option value="2026-12">2026年 12月 (聖誕極光團)</option>
+                            <option value="2027-01">2027年 01月 (深冬冰雪季)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="submit-btn">確認送出</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 互動腳本 -->
+    <script>
+        // 1. 導覽列滾動變色效果
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. 元素滾動視差顯示 (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // 當元素進入畫面後取消觀察，避免重複觸發
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-elem').forEach((elem) => {
+            observer.observe(elem);
+        });
+
+        // 3. Modal 彈出視窗互動邏輯
+        const modal = document.getElementById('bookingModal');
+        const closeModal = document.getElementById('closeModal');
+        const bookingForm = document.getElementById('bookingForm');
+        const modalBody = document.getElementById('modalBody');
+
+        // 綁定所有觸發按鈕
+        document.querySelectorAll('.modal-trigger').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(btn.tagName === 'A') e.preventDefault();
+                modal.classList.add('active');
+            });
+        });
+
+        // 關閉 Modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // 點擊 Modal 外部背景時關閉
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // 表單送出處理 (動態成功畫面)
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const userName = document.getElementById('name').value;
+            
+            modalBody.innerHTML = `
+                <div style="text-align: center; padding: 20px 0; animation: fadeUp 0.5s ease;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">✨</div>
+                    <h3 style="font-size: 1.8rem; color: var(--accent); margin-bottom: 15px;">送出成功！</h3>
+                    <p style="color: var(--primary); font-size: 1.1rem; line-height: 1.8;">
+                        感謝您的預約，<strong style="color: var(--accent);">${userName}</strong>。<br>
+                        我們已收到您的需求，專屬旅遊顧問將於 24 小時內與您聯繫。
+                    </p>
+                    <button class="submit-btn" style="margin-top: 30px;" onclick="document.getElementById('bookingModal').classList.remove('active'); setTimeout(() => location.reload(), 300);">完成</button>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
